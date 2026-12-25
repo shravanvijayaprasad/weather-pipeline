@@ -1,0 +1,10 @@
+gitignore
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+
+# Local data
+*.duckdb
