@@ -23,6 +23,11 @@ def save_reading(city: str, current: dict) -> None:
         connection.execute(CREATE_TABLE_SQL)
         connection.execute(
             INSERT_SQL,
-            [city, current["time"], current["temperature_2m"], current["wind_speed_10m"]],
+            [
+                city,
+                current["time"],
+                current["temperature_2m"],
+                current["wind_speed_10m"],
+            ],
         )
         connection.table("weather_readings").show()
