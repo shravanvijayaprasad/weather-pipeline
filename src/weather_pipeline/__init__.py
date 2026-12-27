@@ -1,5 +1,7 @@
 import requests
+
 from weather_pipeline.storage import save_reading
+
 API_URL = "https://api.open-meteo.com/v1/forecast"
 
 
@@ -21,4 +23,3 @@ def main() -> None:
     print(f"New York at {current['time']}: {current['temperature_2m']}°C")
     print(f"New York wind speed at {current['time']}: {current['wind_speed_10m']} km/h")
     save_reading("New York", current)
-    

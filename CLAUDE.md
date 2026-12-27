@@ -6,6 +6,7 @@ Fetches New York weather from Open-Meteo and stores it in DuckDB.
 - Run the pipeline: `uv run weather-pipeline`
 - Run the tests: `uv run pytest`
 - Add a package: `uv add <name>`
+- Lint and format: `uv run ruff check --fix` and `uv run ruff format`
 
 ## Rules
 - Work on a branch and open a PR. Never commit directly to main.
