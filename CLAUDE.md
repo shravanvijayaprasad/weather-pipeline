@@ -1,6 +1,7 @@
 # Weather Pipeline
 
-Fetches New York weather from Open-Meteo and stores it in DuckDB.
+Fetches New York, London and Tokyo weather from Open-Meteo and stores it in
+DuckDB. `observed_at` is stored in UTC.
 
 ## Commands
 - Run the pipeline: `uv run weather-pipeline`
