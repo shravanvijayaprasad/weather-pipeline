@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 weather-pipeline = "weather_pipeline:main"
+weather-backfill = "weather_pipeline.backfill:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
