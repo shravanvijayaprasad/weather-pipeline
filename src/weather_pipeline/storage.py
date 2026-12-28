@@ -20,17 +20,23 @@ ON CONFLICT DO NOTHING
 
 
 def save_reading(city: str, current: dict) -> None:
-    with duckdb.connect(DB_PATH) as connection:
-        connection.execute(CREATE_TABLE_SQL)
-        connection.execute(
-            INSERT_SQL,
+    save_readings(city, [current])
+
+
+def save_readings(city: str, readings: list[dict]) -> None:
+    rows = []
+    for reading in readings:
+        rows.append(
             [
                 city,
-                current["time"],
-                current["temperature_2m"],
-                current["wind_speed_10m"],
-            ],
+                reading["time"],
+                reading["temperature_2m"],
+                reading["wind_speed_10m"],
+            ]
         )
+    with duckdb.connect(DB_PATH) as connection:
+        connection.execute(CREATE_TABLE_SQL)
+        connection.executemany(INSERT_SQL, rows)
 
 
 def show_readings() -> None:

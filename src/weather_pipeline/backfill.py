@@ -1,7 +1,7 @@
 import requests
 
 from weather_pipeline import API_URL, CITIES, City
-from weather_pipeline.storage import save_reading
+from weather_pipeline.storage import save_readings
 
 
 def fetch_history(city: City) -> list[dict]:
@@ -35,6 +35,5 @@ def fetch_history(city: City) -> list[dict]:
 def main() -> None:
     for city in CITIES:
         readings = fetch_history(city)
-        for reading in readings:
-            save_reading(city.name, reading)
+        save_readings(city.name, readings)
         print(f"{city.name}: processed {len(readings)} readings")
